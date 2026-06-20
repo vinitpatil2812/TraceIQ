@@ -1,0 +1,55 @@
+spring:
+  application:
+    name: traceiq-server
+  datasource:
+    url: jdbc:mysql://localhost:3306/traceiq
+    username: traceiq
+    password: traceiq
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      auto-offset-reset: latest
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        spring.deserializer.value.delegate.class: org.apache.kafka.common.serialization.StringDeserializer
+
+traceiq:
+  kafka:
+    topic: traceiq.logs.v1
+  buffer:
+    grace-ms: 5000
+    idle-evict-ms: 120000
+    max-events-per-trace: 10000
+    max-traces: 50000
+  dedup:
+    window-minutes: 60
+  ai:
+    model: claude-sonnet-4-5
+    max-tokens: 1500
+    prompt-char-budget: 60000
+  embedding:
+    model: text-embedding-3-small
+  qdrant:
+    url: http://localhost:6333
+    collection: incidents
+  s3:
+    bucket: traceiq-logs
+    region: ap-south-1
+    endpoint: ""
+  codeindex:
+    index-on-startup: false
+    repos: []
+    indexed-packages: []

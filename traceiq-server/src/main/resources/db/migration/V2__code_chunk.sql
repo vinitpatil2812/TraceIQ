@@ -1,0 +1,21 @@
+CREATE TABLE IF NOT EXISTS code_chunk (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  repo_name VARCHAR(120) NOT NULL,
+  service VARCHAR(120) NOT NULL,
+  fqcn VARCHAR(400) NOT NULL,
+  method_name VARCHAR(200) NOT NULL,
+  param_types VARCHAR(600) NOT NULL,
+  method_key VARCHAR(700) NOT NULL,
+  file_path VARCHAR(600) NOT NULL,
+  start_line INT NOT NULL,
+  end_line INT NOT NULL,
+  source_code MEDIUMTEXT NOT NULL,
+  class_imports TEXT NULL,
+  last_commit_id VARCHAR(64) NULL,
+  last_commit_author VARCHAR(200) NULL,
+  last_commit_at TIMESTAMP NULL,
+  last_commit_message VARCHAR(500) NULL,
+  indexed_at TIMESTAMP NOT NULL,
+  UNIQUE KEY uq_method (service, method_key),
+  KEY idx_lookup (service, fqcn, method_name)
+);
